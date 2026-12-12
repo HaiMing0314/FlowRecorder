@@ -1,0 +1,14 @@
+*.flow.json
+tasks.json
+tasks.json.*
+settings.json
+*.log
+*.log.*
+*.tmp
+.vs/
+bin/
+obj/
+Thumbs.db
+Desktop.ini
+dist/
+screenshots/

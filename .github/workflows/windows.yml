@@ -1,0 +1,62 @@
+name: Windows build and release
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package Windows app
+        run: .\build.ps1 -Package
+      - name: Test playback
+        run: .\tests\Playback.ps1
+      - name: Build and test portable tasks
+        run: .\tests\TaskSharing.ps1
+      - name: Test local image handling
+        run: .\tests\Captures.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlowRecorder-Windows
+          path: |
+            dist/FlowRecorder.exe
+            dist/FlowRecorder-Windows.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/releases
+      - uses: actions/download-artifact@v4
+        with:
+          name: FlowRecorder-Windows
+      - name: Verify and publish version tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Expected vX.Y.Z"; exit 1; }
+          tr -d '\r' < SHA256SUMS.txt | sha256sum --check -
+          notes=".github/releases/$TAG.md"
+          test -s "$notes"
+          gh release create "$TAG" FlowRecorder.exe FlowRecorder-Windows.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --verify-tag --notes-file "$notes" --title "FlowRecorder $TAG"
