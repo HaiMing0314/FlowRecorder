@@ -1,10 +1,12 @@
-# FlowRecorder · Windows macro recorder for mobile games on PC
+# FlowRecorder · Windows desktop automation and macro recorder
 
 [中文](README.md) · [Task sharing guide (Chinese)](分享指南.md)
 
 ![FlowRecorder](assets/banner.png)
 
-Record, edit and replay a script for a mobile game running in a Windows PC client or for a desktop application. Local playback supports screen color checks, conditional jumps, loops and optional humanized mouse movement and timing. No account, server or AI model is required. **The application UI is in Chinese.**
+Record repetitive mouse actions and common control keys in a Windows desktop app. Replay the full sequence, loop selected steps or share the script offline. No account, server or AI model is required. **The application UI is in Chinese.**
+
+Use it to review items in a list, switch views or repeat a UI test in one foreground window. **Mobile games with Windows PC clients** are a featured use case. Queue daily tasks or wait for a stable color on the results screen before continuing. The walkthrough below shows a game example.
 
 ![Illustrative task editor and playback walkthrough using sample data](docs/tour.gif)
 
@@ -16,7 +18,7 @@ Runs on Windows 10/11 with .NET Framework 4.8. The standalone executable needs n
 
 ## First run
 
-1. Choose **选择窗口程序** to pick the client EXE and **启动程序** to launch it. Alternatively, click **拾取目标窗口**, switch to the running app and press **Ctrl+Shift+F8**. Each executable path has a separate task list. A launcher is optional.
+1. Choose **选择窗口程序** to pick the application EXE and **启动程序** to launch it. Alternatively, click **拾取目标窗口**, switch to the running app and press **Ctrl+Shift+F8**. Each executable path has a separate task list. A launcher is optional.
 2. Click **录制新任务** and press **Ctrl+Shift+F8** in the target window. Record left or right clicks, left drags and vertical scrolling. Enable **录制控制键** first to capture single presses of arrows, Space, Enter, Esc, Tab and F1–F4. Text, combinations and held keys are unsupported.
 3. Press **Ctrl+Shift+F9** to finish and save. In **编辑任务**, use the tabs below the step list to configure task settings, loops and branches, or screen checks.
 4. Check the task, click **回放选中任务**, return to its starting screen and press **Ctrl+Shift+F8**. Use **Ctrl+Shift+F7** to pause/resume, **Ctrl+Shift+F9** to stop. Keep the target visible and focused. Use matching privileges for elevated targets.

@@ -52,8 +52,8 @@ public static class Artwork
             g.FillEllipse(accent,798,190,18,18);
             g.DrawString("WINDOWS   /   DESKTOP AUTOMATION",small,accent,68,53);
             g.DrawString("FlowRecorder",title,Brushes.White,59,78);
-            g.DrawString("手游自动化脚本录制与重放",line,Brushes.White,65,198);
-            g.DrawString("拟人操作    ·    画面等待    ·    条件分支    ·    离线分享",sub,muted,66,278);
+            g.DrawString("Windows 桌面自动化脚本录制与重放",line,Brushes.White,65,198);
+            g.DrawString("桌面软件与手游 PC 客户端    ·    拟人操作    ·    条件分支    ·    离线分享",sub,muted,66,278);
             banner.Save(Path.Combine(dir,"banner.png"),ImageFormat.Png);
         }
         var frames = new List<byte[]>();
